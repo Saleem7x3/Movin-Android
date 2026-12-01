@@ -119,18 +119,18 @@ class BootstrapManager(
                 message = "Preparing Linux prefix ($arch) at ${env["PREFIX"]}…",
             )
             preparePrefixDirectories()
-            if (isPrefixBashInstalled()) {
-                logStore.append("bridge", "OK", "Detected Linux runtime ($arch) at ${BuildConfig.LINUX_PREFIX}.")
+            if (!EmbeddedLinuxRuntime.isBootstrapInstalled(context)) {
+                logStore.append("bridge", "INFO", "Downloading Termux bootstrap ($arch) into embedded runtime…")
+                downloadAndExtractBootstrap(arch)
+            }
+            if (EmbeddedLinuxRuntime.isBootstrapInstalled(context)) {
+                logStore.append("bridge", "OK", "Embedded Linux runtime ($arch) ready at ${MovinPaths.prefixDir(context).absolutePath}.")
             } else {
-                logStore.append(
-                    "bridge",
-                    "INFO",
-                    "Prefix prepared at ${env["PREFIX"]} ($arch). Run ~/movin/install_termux_packages.sh in Termux to install native packages.",
-                )
+                logStore.append("bridge", "WARN", "Embedded bootstrap extraction did not complete; check network and retry.")
             }
             delay(220L)
 
-            // Step 2: Check Jellyfin & FFmpeg environment
+            // Step 2: Install Jellyfin & FFmpeg inside embedded PRoot/Termux
             emitProgress(
                 percent = 42,
                 isRunning = true,
@@ -141,8 +141,12 @@ class BootstrapManager(
                     "storage_access" to storageStepStatus(),
                     "battery_opt" to batteryStepStatus(),
                 ),
-                message = "Configuring Jellyfin & FFmpeg environment…",
+                message = "Installing Python, FFmpeg, Jellyfin & OpenSSH…",
             )
+            if (EmbeddedLinuxRuntime.isBootstrapInstalled(context) && !isJellyfinAndFfmpegInstalled()) {
+                runEmbeddedBash("pkg update -y && pkg install -y python python-pip ffmpeg jellyfin-server openssh iproute2 procps")
+                runEmbeddedBash("pip install --no-cache-dir flask copyparty && ssh-keygen -A")
+            }
             if (isJellyfinAndFfmpegInstalled()) {
                 logStore.append("jellyfin", "OK", "Detected jellyfin-server & ffmpeg in ${env["PREFIX"]}/bin.")
             } else {
@@ -454,6 +458,73 @@ class BootstrapManager(
                 icon = if (batteryExempted) BootstrapStepIcon.CHECK else BootstrapStepIcon.BATTERY,
             ),
         )
+    }
+
+    private fun downloadAndExtractBootstrap(arch: String) {
+        val usrDir = EmbeddedLinuxRuntime.usrDir(context).apply { mkdirs() }
+        val url = "https://github.com/termux/termux-packages/releases/latest/download/bootstrap-$arch.zip"
+        runCatching {
+            val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+            conn.instanceFollowRedirects = true
+            conn.connectTimeout = 20_000
+            conn.readTimeout = 60_000
+            conn.inputStream.use { rawIn ->
+                java.util.zip.ZipInputStream(rawIn.buffered()).use { zis ->
+                    val symlinks = mutableListOf<Pair<String, String>>()
+                    var entry = zis.nextEntry
+                    while (entry != null) {
+                        val name = entry.name
+                        if (name == "SYMLINKS.txt") {
+                            val content = zis.bufferedReader().readText()
+                            content.lineSequence().forEach { line ->
+                                val parts = line.split("←", limit = 2)
+                                if (parts.size == 2) {
+                                    symlinks.add(parts[0].trim() to parts[1].trim())
+                                }
+                            }
+                        } else if (!entry.isDirectory) {
+                            val outFile = File(usrDir, name)
+                            outFile.parentFile?.mkdirs()
+                            outFile.outputStream().use { out -> zis.copyTo(out) }
+                            if (name.startsWith("bin/") || name.startsWith("libexec/") || name.startsWith("lib/apt/methods/")) {
+                                outFile.setExecutable(true, false)
+                            }
+                        }
+                        zis.closeEntry()
+                        entry = zis.nextEntry
+                    }
+                    symlinks.forEach { (target, linkRel) ->
+                        val linkFile = File(usrDir, linkRel)
+                        linkFile.parentFile?.mkdirs()
+                        if (linkFile.exists()) linkFile.delete()
+                        runCatching { android.system.Os.symlink(target, linkFile.absolutePath) }
+                    }
+                }
+            }
+        }.onFailure { err ->
+            logStore.append("bridge", "ERROR", "Bootstrap download failed: ${err.message}")
+        }
+    }
+
+    private fun runEmbeddedBash(script: String): Int {
+        val cmd = EmbeddedLinuxRuntime.buildProotCommand(
+            context,
+            listOf("${EmbeddedLinuxRuntime.TERMUX_PREFIX}/bin/bash", "-c", script),
+        )
+        return runCatching {
+            val pb = ProcessBuilder(cmd).apply {
+                directory(EmbeddedLinuxRuntime.movinDir(context))
+                redirectErrorStream(true)
+                EmbeddedLinuxRuntime.applyEnvironment(context, this)
+            }
+            val proc = pb.start()
+            proc.inputStream.bufferedReader().useLines { lines ->
+                lines.forEach { line ->
+                    if (line.isNotBlank()) logStore.append("bridge", "INFO", line.take(240))
+                }
+            }
+            proc.waitFor()
+        }.getOrDefault(-1)
     }
 
     companion object {

@@ -155,30 +155,22 @@ class DeviceShellSession(private val context: Context) {
             }
 
             val workDir = if (currentDir.exists() && currentDir.isDirectory) currentDir else movinHome
-            val pb = ProcessBuilder(shellBinary, "-c", trimmed).apply {
+            val useEmbeddedBash = termuxBash.exists() && termuxBash.canExecute()
+            val command = if (useEmbeddedBash) {
+                EmbeddedLinuxRuntime.buildProotCommand(
+                    context,
+                    listOf("${EmbeddedLinuxRuntime.TERMUX_PREFIX}/bin/bash", "--login", "-c", trimmed),
+                    workDir = EmbeddedLinuxRuntime.TERMUX_HOME + "/movin",
+                )
+            } else {
+                listOf("/system/bin/sh", "-c", trimmed)
+            }
+            val pb = ProcessBuilder(command).apply {
                 directory(workDir)
                 redirectErrorStream(true)
-                val env = environment()
-                env.remove("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT")
-                env["PREFIX"] = prefixDir.absolutePath
-                env["HOME"] = linuxHome.absolutePath
-                env["TMPDIR"] = tmpDir.absolutePath
-                env["TERM"] = "xterm-256color"
-                env["MOVIN_HOME"] = movinHome.absolutePath
-                env["MOVIN_ROOT"] = rootStoragePath
-                val pathParts = buildList {
-                    add("${prefixDir.absolutePath}/bin")
-                    if (dotnetDir.exists()) add(dotnetDir.absolutePath)
-                    add("/system/bin")
-                    add("/system/xbin")
-                    add("/vendor/bin")
-                }
-                env["PATH"] = pathParts.joinToString(":")
-                env["LD_LIBRARY_PATH"] = "${prefixDir.absolutePath}/lib"
-                if (dotnetDir.exists() && dotnetDir.isDirectory) {
-                    env["DOTNET_ROOT"] = dotnetDir.absolutePath
-                }
-                env["DOTNET_GCHeapHardLimit"] = "500000000"
+                EmbeddedLinuxRuntime.applyEnvironment(context, this)
+                environment()["MOVIN_HOME"] = movinHome.absolutePath
+                environment()["MOVIN_ROOT"] = rootStoragePath
             }
 
             val proc = pb.start()

@@ -16,7 +16,7 @@ android {
   defaultConfig {
     applicationId = "com.movin.android"
     minSdk = 24
-    targetSdk = 36
+    targetSdk = 28
     versionCode = 1
     versionName = "1.0"
 
@@ -71,6 +71,11 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+  packaging {
+    jniLibs {
+      useLegacyPackaging = true
+    }
   }
 }
 

@@ -17,17 +17,11 @@ import kotlinx.serialization.json.Json
 object MovinPaths {
     const val DEFAULT_MEDIA_ROOT = "/sdcard/moving/media"
 
-    fun prefixDir(context: Context): File {
-        val preferred = File(BuildConfig.LINUX_PREFIX)
-        if (preferred.exists() || preferred.mkdirs()) return preferred
-        return File(context.filesDir, "usr").apply { mkdirs() }
-    }
+    fun prefixDir(context: Context): File =
+        EmbeddedLinuxRuntime.usrDir(context).apply { mkdirs() }
 
-    fun linuxHomeDir(context: Context): File {
-        val preferred = File(BuildConfig.LINUX_HOME)
-        if (preferred.exists() || preferred.mkdirs()) return preferred
-        return File(context.filesDir, "home").apply { mkdirs() }
-    }
+    fun linuxHomeDir(context: Context): File =
+        EmbeddedLinuxRuntime.homeDir(context).apply { mkdirs() }
 
     fun homeDir(context: Context): File = File(linuxHomeDir(context), "movin").apply { mkdirs() }
     fun dataDir(context: Context): File = File(homeDir(context), "data").apply { mkdirs() }

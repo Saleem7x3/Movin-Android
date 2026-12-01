@@ -151,33 +151,7 @@ class MovinServerService : Service() {
      * OpenSSH, and Movin's Flask `server.py` run reliably on Android.
      */
     private fun configureLinuxAndDotnetEnvironment(pb: ProcessBuilder) {
-        val prefixDir = MovinPaths.prefixDir(applicationContext)
-        val prefix = prefixDir.absolutePath
-        val home = MovinPaths.linuxHomeDir(applicationContext).absolutePath
-        val tmpDir = File(prefixDir, "tmp").apply { mkdirs() }.absolutePath
-        val dotnetRootDir = File(prefixDir, "lib/dotnet")
-
-        val pathEntries = buildList {
-            add("$prefix/bin")
-            if (dotnetRootDir.exists() && dotnetRootDir.isDirectory) {
-                add(dotnetRootDir.absolutePath)
-            }
-            add("/system/bin")
-            add("/system/xbin")
-        }
-
-        val env = pb.environment()
-        env["PREFIX"] = prefix
-        env["HOME"] = home
-        env["TMPDIR"] = tmpDir
-        env["PATH"] = pathEntries.joinToString(":")
-        env["LD_LIBRARY_PATH"] = "$prefix/lib"
-        if (dotnetRootDir.exists() && dotnetRootDir.isDirectory) {
-            env["DOTNET_ROOT"] = dotnetRootDir.absolutePath
-        }
-        env["DOTNET_GCHeapHardLimit"] = "500000000"
-        // Explicitly remove globalization invariant flag so real Jellyfin runs with full ICU
-        env.remove("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT")
+        EmbeddedLinuxRuntime.applyEnvironment(applicationContext, pb)
     }
 
     private fun startPythonServer(cfg: ConfigDto): Boolean {
@@ -203,7 +177,14 @@ class MovinServerService : Service() {
         controlPlane.stop()
 
         return runCatching {
-            val pb = ProcessBuilder(pythonBin.absolutePath, serverScript.absolutePath).apply {
+            val cmd = EmbeddedLinuxRuntime.buildProotCommand(
+                applicationContext,
+                listOf(
+                    "${EmbeddedLinuxRuntime.TERMUX_PREFIX}/bin/python3",
+                    "${EmbeddedLinuxRuntime.TERMUX_HOME}/movin/server.py",
+                ),
+            )
+            val pb = ProcessBuilder(cmd).apply {
                 directory(movinHome)
                 redirectErrorStream(true)
                 redirectOutput(ProcessBuilder.Redirect.appendTo(portalLogFile))
@@ -269,7 +250,15 @@ class MovinServerService : Service() {
         }
         if (stopScript != null) {
             runCatching {
-                val pb = ProcessBuilder(stopScript.absolutePath, "stop", "all").apply {
+                val stopCmd = EmbeddedLinuxRuntime.buildProotCommand(
+                    applicationContext,
+                    listOf(
+                        "${EmbeddedLinuxRuntime.TERMUX_PREFIX}/bin/bash",
+                        "-c",
+                        "server stop all || bash ${EmbeddedLinuxRuntime.TERMUX_HOME}/movin/server.sh stop all",
+                    ),
+                )
+                val pb = ProcessBuilder(stopCmd).apply {
                     directory(MovinPaths.homeDir(applicationContext))
                     redirectErrorStream(true)
                 }

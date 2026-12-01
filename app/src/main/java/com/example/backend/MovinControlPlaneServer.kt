@@ -147,7 +147,7 @@ class MovinControlPlaneServer(
                         service = serviceName,
                         enabled = running,
                         status = if (running) "running" else "stopped",
-                        error = "Start Movin server.py in Termux to control $serviceName",
+                        error = "Embedded Movin server.py is starting; retry in a moment",
                     )
                     writeJson(out, 503, json.encodeToString(ActionResponse.serializer(), resp))
                 }
