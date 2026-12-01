@@ -144,7 +144,7 @@ class BootstrapManager(
                 message = "Installing Python, FFmpeg, Jellyfin & OpenSSH…",
             )
             if (EmbeddedLinuxRuntime.isBootstrapInstalled(context) && !isJellyfinAndFfmpegInstalled()) {
-                runEmbeddedBash("pkg update -y && pkg install -y python python-pip ffmpeg jellyfin-server openssh iproute2 procps")
+                runEmbeddedBash("pkg update -y -o Dpkg::Options::='--force-confnew' && pkg install -y -o Dpkg::Options::='--force-confnew' python python-pip ffmpeg jellyfin-server openssh iproute2 procps")
                 runEmbeddedBash("pip install --no-cache-dir flask copyparty && ssh-keygen -A")
             }
             if (isJellyfinAndFfmpegInstalled()) {
@@ -463,13 +463,45 @@ class BootstrapManager(
     private fun downloadAndExtractBootstrap(arch: String) {
         val usrDir = EmbeddedLinuxRuntime.usrDir(context).apply { mkdirs() }
         val url = "https://github.com/termux/termux-packages/releases/latest/download/bootstrap-$arch.zip"
+        val tmpZip = File(context.cacheDir, "bootstrap-$arch.zip")
         runCatching {
             val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
             conn.instanceFollowRedirects = true
             conn.connectTimeout = 20_000
             conn.readTimeout = 60_000
+            val totalBytes = conn.contentLengthLong
             conn.inputStream.use { rawIn ->
-                java.util.zip.ZipInputStream(rawIn.buffered()).use { zis ->
+                tmpZip.outputStream().use { fileOut ->
+                    val buf = ByteArray(32 * 1024)
+                    var downloaded = 0L
+                    var lastReport = 0L
+                    while (true) {
+                        val read = rawIn.read(buf)
+                        if (read <= 0) break
+                        fileOut.write(buf, 0, read)
+                        downloaded += read
+                        if (downloaded - lastReport >= 1024 * 1024) {
+                            lastReport = downloaded
+                            val mb = downloaded / (1024 * 1024)
+                            val pct = if (totalBytes > 0) (18 + (downloaded * 18 / totalBytes).toInt()).coerceIn(18, 36) else 25
+                            emitProgress(
+                                percent = pct,
+                                isRunning = true,
+                                stepStatuses = mapOf(
+                                    "linux_runtime" to BootstrapStepStatus.PENDING_ACTION,
+                                    "jellyfin_ffmpeg" to BootstrapStepStatus.QUEUED,
+                                    "copyparty_ssh" to BootstrapStepStatus.QUEUED,
+                                    "storage_access" to storageStepStatus(),
+                                    "battery_opt" to batteryStepStatus(),
+                                ),
+                                message = "Downloading Termux bootstrap ($arch): ${mb} MB…",
+                            )
+                        }
+                    }
+                }
+            }
+            tmpZip.inputStream().use { fileIn ->
+                java.util.zip.ZipInputStream(fileIn.buffered()).use { zis ->
                     val symlinks = mutableListOf<Pair<String, String>>()
                     var entry = zis.nextEntry
                     while (entry != null) {
@@ -501,7 +533,9 @@ class BootstrapManager(
                     }
                 }
             }
+            tmpZip.delete()
         }.onFailure { err ->
+            tmpZip.delete()
             logStore.append("bridge", "ERROR", "Bootstrap download failed: ${err.message}")
         }
     }

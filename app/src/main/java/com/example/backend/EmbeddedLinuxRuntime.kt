@@ -68,18 +68,36 @@ object EmbeddedLinuxRuntime {
         }
     }
 
+    fun ensureProotLibs(context: Context): File {
+        val libDir = File(context.filesDir, "proot_lib").apply { mkdirs() }
+        val talloc = File(libDir, "libtalloc.so.2")
+        if (!talloc.exists()) {
+            runCatching {
+                context.assets.open("proot/libtalloc.so.2").use { input ->
+                    talloc.outputStream().use { output -> input.copyTo(output) }
+                }
+                talloc.setExecutable(true, false)
+            }
+        }
+        return libDir
+    }
+
     /**
      * Applies the standard Termux + .NET environment variables to [pb].
      */
     fun applyEnvironment(context: Context, pb: ProcessBuilder) {
         val env = pb.environment()
         val tmp = tmpDir(context)
+        val prootLibDir = ensureProotLibs(context)
+        val nativeLibDir = context.applicationInfo.nativeLibraryDir
+        val hostUsrLib = File(usrDir(context), "lib").absolutePath
         env["PREFIX"] = TERMUX_PREFIX
         env["HOME"] = TERMUX_HOME
         env["TMPDIR"] = "$TERMUX_PREFIX/tmp"
         env["PROOT_TMP_DIR"] = tmp.absolutePath
         env["PATH"] = "$TERMUX_PREFIX/bin:$TERMUX_PREFIX/lib/dotnet:/system/bin:/system/xbin"
-        env["LD_LIBRARY_PATH"] = "$TERMUX_PREFIX/lib"
+        env["LD_LIBRARY_PATH"] = "${prootLibDir.absolutePath}:$nativeLibDir:$hostUsrLib:$TERMUX_PREFIX/lib"
+        env["DEBIAN_FRONTEND"] = "noninteractive"
         env["TERM"] = "xterm-256color"
         env["LANG"] = "en_US.UTF-8"
 
