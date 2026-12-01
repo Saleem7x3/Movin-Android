@@ -4,7 +4,7 @@ A native Jetpack Compose Android control plane and supervisor for running a port
 
 ## Architecture
 
-Movin uses `applicationId = "com.termux"` with `LINUX_PREFIX` (`/data/data/com.termux/files/usr`) and `LINUX_HOME` (`/data/data/com.termux/files/home`) so the app shares the Termux Linux runtime and supervises real native services:
+Movin uses `applicationId = "com.movin.android"` with `LINUX_PREFIX` (`/data/data/com.movin.android/files/usr`) and `LINUX_HOME` (`/data/data/com.movin.android/files/home`) to isolate its app sandbox cleanly alongside Termux on Android 14+ while supervising real native services:
 
 - **Bootstrap & Workspace (`BootstrapManager`)**: Deploys the bundled `assets/movin/` backend (`server.py`, `server.sh`, web templates/static assets, `data/config.json`), installs `$PREFIX/bin/server`, creates `~/.config/termux-server/server.env` (`chmod 600`), configures `/sdcard/moving/media/{jellyfin/movies,jellyfin/shows,jellyfin/music,jellyfin/photos,shares,downloads}`, and guides All Files Access & Battery Optimization setup.
 - **Daemon Supervisor (`MovinServerService` & `BootReceiver`)**: Runs as a `dataSync` foreground service holding a `PARTIAL_WAKE_LOCK` and `WifiLock`, launches `python3 $HOME/movin/server.py` (`0.0.0.0:8080`) with `.NET` GC tuning (`DOTNET_GCHeapHardLimit=500000000`, `DOTNET_ROOT`), registers `_http._tcp` mDNS (`movin.local`), supports auto-start on boot, and gracefully stops all services before shutdown.
@@ -38,11 +38,11 @@ The compiled APK is output to `app/build/outputs/apk/debug/app-debug.apk`. A pre
 
 ## GitHub Releases
 
-This repository includes `.github/workflows/release-apk.yml` to automatically build and publish APKs to GitHub Releases:
+This repository includes `.github/workflows/release-apk.yml` to publish prebuilt APKs from `release/*.apk` directly to GitHub Releases:
 
-1. Push a version tag to trigger an automated release:
+1. Push an updated APK under `release/` to `main`, or push a version tag:
    ```bash
    git tag v1.0.0
    git push origin v1.0.0
    ```
-2. Or trigger a build manually from the **Actions → Release Android APK → Run workflow** button in GitHub.
+2. Or trigger a release manually from the **Actions → Release Android APK → Run workflow** button in GitHub.

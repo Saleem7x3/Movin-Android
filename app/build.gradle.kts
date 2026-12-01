@@ -20,8 +20,8 @@ android {
     versionCode = 1
     versionName = "1.0"
 
-    buildConfigField("String", "LINUX_PREFIX", "\"/data/data/com.termux/files/usr\"")
-    buildConfigField("String", "LINUX_HOME", "\"/data/data/com.termux/files/home\"")
+    buildConfigField("String", "LINUX_PREFIX", "\"/data/data/com.movin.android/files/usr\"")
+    buildConfigField("String", "LINUX_HOME", "\"/data/data/com.movin.android/files/home\"")
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
