@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"on-error-container": "#ffdad6", "primary-fixed": "#d6e3ff", "secondary-fixed-dim": "#e9b3ff", "surface-container": "#1e1f23", "outline": "#8b91a0", "on-tertiary": "#003910", "background": "#000000", "on-surface": "#FFFFFF", "primary": "#0A84FF", "secondary": "#5E5CE6", "on-surface-variant": "#8E8E93", "on-primary-fixed": "#001b3e", "surface-bright": "#38393d", "outline-variant": "#242428", "tertiary": "#FF9F0A", "surface-dim": "#121317", "on-primary": "#ffffff", "on-primary-fixed-variant": "#00468d", "secondary-fixed": "#f6d9ff", "secondary-container": "#7d01b1", "surface-container-high": "#292a2e", "tertiary-container": "#00a73e", "on-tertiary-fixed-variant": "#00531a", "on-tertiary-fixed": "#002106", "surface-container-highest": "#343539", "tertiary-fixed-dim": "#47e266", "inverse-primary": "#005db8", "on-primary-container": "#002957", "primary-fixed-dim": "#aac7ff", "on-background": "#FFFFFF", "on-secondary-fixed-variant": "#7200a3", "on-secondary": "#510074", "on-secondary-container": "#e5a9ff", "on-error": "#690005", "surface-container-low": "#121214", "surface-tint": "#0A84FF", "primary-container": "#0A84FF", "on-secondary-fixed": "#310048", "on-tertiary-container": "#00320d", "surface-variant": "#1c1c1e", "inverse-on-surface": "#2f3034", "surface-container-lowest": "#000000", "surface": "#121214", "tertiary-fixed": "#6cff82", "error-container": "#93000a", "error": "#ffb4ab", "inverse-surface": "#e3e2e7"}, "borderRadius": {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.25rem", "full": "9999px"}, "spacing": {"space-xs": "4px", "space-sm": "8px", "space-xl": "32px", "margin": "16px", "space-lg": "24px", "gutter": "16px", "space-md": "16px"}, "fontFamily": {"body-sm": ["-apple-system", "SF Pro Text", "Inter", "sans-serif"], "headline-xl": ["-apple-system", "SF Pro Display", "JetBrains Mono", "sans-serif"], "body-md": ["-apple-system", "SF Pro Text", "Inter", "sans-serif"], "headline-lg": ["-apple-system", "SF Pro Display", "JetBrains Mono", "sans-serif"], "body-lg": ["-apple-system", "SF Pro Text", "Inter", "sans-serif"], "label-md": ["-apple-system", "SF Pro Text", "sans-serif"], "headline-md": ["-apple-system", "SF Pro Display", "sans-serif"], "label-sm": ["-apple-system", "SF Pro Text", "sans-serif"]}}}};</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+  </style>
+</head><body class="bg-[#000000] font-body-md text-[#FFFFFF] flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-[#000000]/80 backdrop-blur-xl border-b border-[#242428] pt-safe"><div class="h-12 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="font-bold text-[28px] tracking-tight text-[#FFFFFF]">Storage</span></div><div class="flex items-center gap-space-sm"><button class="w-8 h-8 flex items-center justify-center rounded-full bg-[#1C1C1E] text-[#8E8E93] hover:text-[#FFFFFF] transition-colors"><span class="material-symbols-outlined text-[18px]">qr_code_2</span></button><div class="w-8 h-8 rounded-full bg-[#0A84FF] flex items-center justify-center"><span class="material-symbols-outlined text-white text-[16px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-gutter pt-16 pb-28 bg-[#000000] flex-grow"><div class="flex flex-col w-full pb-10">
+<!-- Storage & Media Header Card -->
+<div class="bg-[#121214] rounded-[20px] p-space-lg mb-space-lg border border-[#242428] shadow-sm">
+<div class="flex items-start justify-between mb-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-[14px] bg-[#0A84FF]/15 flex items-center justify-center text-[#0A84FF]">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">hard_drive</span>
+</div>
+<div>
+<span class="text-[11px] font-semibold text-[#0A84FF] tracking-wider uppercase">Active Root Storage</span>
+<h2 class="text-[17px] font-semibold text-[#FFFFFF] truncate max-w-[200px] sm:max-w-xs font-mono">/sdcard/movin</h2>
+</div>
+</div>
+<button class="px-3.5 py-1.5 bg-[#0A84FF] text-white rounded-full text-[13px] font-medium transition-transform active:scale-95 flex items-center gap-space-xs shadow-sm hover:brightness-110" onclick="alert('Folder browser opened!')">
+<span class="material-symbols-outlined text-[15px]">folder_open</span>
+        Change
+      </button>
+</div>
+<!-- Storage Bar & Capacity Stats -->
+<div class="space-y-space-sm">
+<div class="flex justify-between items-baseline">
+<span class="text-[13px] text-[#8E8E93] font-medium">110 GB used of 222 GB</span>
+<span class="text-[13px] text-[#0A84FF] font-semibold">49.5% Capacity</span>
+</div>
+<!-- Multi-segment visual bar -->
+<div class="h-3 w-full bg-[#242428] rounded-full overflow-hidden flex gap-0.5 p-0.5">
+<div class="h-full bg-[#0A84FF] rounded-l-full transition-all duration-500" style="width: 20.2%;" title="Movies: 45GB"></div>
+<div class="h-full bg-[#5E5CE6] transition-all duration-500" style="width: 17.1%;" title="TV Shows: 38GB"></div>
+<div class="h-full bg-[#FF9F0A] transition-all duration-500" style="width: 5.4%;" title="Music: 12GB"></div>
+<div class="h-full bg-[#636366] transition-all duration-500" style="width: 6.7%;" title="Backups: 15GB"></div>
+<div class="h-full bg-[#242428] rounded-r-full flex-grow opacity-60" title="Free: 112GB"></div>
+</div>
+<!-- Legend Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-space-sm pt-2">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#0A84FF] inline-block"></span>
+<span class="text-[12px] text-[#8E8E93]">Movies <strong class="text-[#FFFFFF] font-semibold">45 GB</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#5E5CE6] inline-block"></span>
+<span class="text-[12px] text-[#8E8E93]">TV Shows <strong class="text-[#FFFFFF] font-semibold">38 GB</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#FF9F0A] inline-block"></span>
+<span class="text-[12px] text-[#8E8E93]">Music <strong class="text-[#FFFFFF] font-semibold">12 GB</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#636366] inline-block"></span>
+<span class="text-[12px] text-[#8E8E93]">Backups <strong class="text-[#FFFFFF] font-semibold">15 GB</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#242428] border border-[#3A3A3C] inline-block"></span>
+<span class="text-[12px] text-[#8E8E93]">Free <strong class="text-[#FFFFFF] font-semibold">112 GB</strong></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick-Access WebDAV Connection Details Card -->
+<div class="bg-[#121214] rounded-[20px] p-space-lg mb-space-lg border border-[#242428] shadow-sm relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-[#0A84FF]/5 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-[12px] bg-[#0A84FF]/15 flex items-center justify-center text-[#0A84FF]">
+<span class="material-symbols-outlined text-[20px]">lan</span>
+</div>
+<div>
+<h3 class="text-[17px] font-semibold text-[#FFFFFF]">WebDAV Server</h3>
+<p class="text-[13px] text-[#8E8E93]">Mount instantly on PC, Mac, or TV</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 bg-[#30D158]/15 text-[#30D158] text-[11px] font-semibold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#30D158] animate-pulse"></span> Active
+      </span>
+</div>
+<!-- URL Copy Box -->
+<div class="space-y-space-md">
+<div class="bg-[#000000] rounded-[14px] p-3 flex items-center justify-between gap-space-sm border border-[#242428]">
+<div class="overflow-hidden min-w-0">
+<span class="text-[11px] text-[#8E8E93] block uppercase font-medium tracking-wide">Server URL</span>
+<span class="text-[14px] font-mono text-[#FFFFFF] truncate block" id="dav-url">http://192.168.1.42:3923/dav</span>
+</div>
+<button class="p-2 bg-[#0A84FF] text-white rounded-lg shrink-0 transition-transform active:scale-95 flex items-center justify-center w-8 h-8 shadow-sm hover:brightness-110" onclick="copyDavUrl()" title="Copy URL">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<!-- Credentials Row -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-[#000000] rounded-[14px] p-3 border border-[#242428]">
+<span class="text-[11px] text-[#8E8E93] block uppercase font-medium tracking-wide">Username</span>
+<span class="text-[14px] font-mono text-[#FFFFFF]">movin_admin</span>
+</div>
+<div class="bg-[#000000] rounded-[14px] p-3 flex items-center justify-between border border-[#242428]">
+<div class="overflow-hidden">
+<span class="text-[11px] text-[#8E8E93] block uppercase font-medium tracking-wide">Password</span>
+<span class="text-[14px] font-mono text-[#FFFFFF]">••••••••</span>
+</div>
+<button class="text-[#0A84FF] p-1 hover:text-[#5E5CE6] transition-colors" onclick="alert('Password revealed: m0v1n_s3cur3!')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Media Libraries Quick View -->
+<div class="space-y-space-md">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-[20px] font-bold text-[#FFFFFF] tracking-tight">Managed Libraries</h3>
+<button class="text-[#0A84FF] text-[15px] font-medium flex items-center gap-0.5 hover:underline">
+        Manage <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Library Card 1 -->
+<div class="bg-[#121214] rounded-[20px] p-4 flex items-center justify-between border border-[#242428] shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-[14px] bg-[#0A84FF]/15 flex items-center justify-center text-[#0A84FF]">
+<span class="material-symbols-outlined text-[24px]">movie</span>
+</div>
+<div>
+<h4 class="text-[16px] font-semibold text-[#FFFFFF]">Movies</h4>
+<span class="text-[13px] text-[#8E8E93]">45 GB • 34 files</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#1C1C1E] flex items-center justify-center text-[#8E8E93] hover:text-[#0A84FF] transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Library Card 2 -->
+<div class="bg-[#121214] rounded-[20px] p-4 flex items-center justify-between border border-[#242428] shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-[14px] bg-[#5E5CE6]/15 flex items-center justify-center text-[#5E5CE6]">
+<span class="material-symbols-outlined text-[24px]">tv</span>
+</div>
+<div>
+<h4 class="text-[16px] font-semibold text-[#FFFFFF]">TV Shows</h4>
+<span class="text-[13px] text-[#8E8E93]">38 GB • 120 files</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#1C1C1E] flex items-center justify-center text-[#8E8E93] hover:text-[#0A84FF] transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Delightful Empty State / Tip Footer -->
+<div class="mt-space-lg bg-[#121214] rounded-[20px] p-4 border border-[#242428] flex items-start gap-space-md shadow-sm">
+<div class="w-8 h-8 rounded-full bg-[#FF9F0A]/15 text-[#FF9F0A] flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-[14px] font-semibold text-[#FFFFFF]">Pro-tip for seamless streaming</h4>
+<p class="text-[13px] text-[#8E8E93] mt-0.5 leading-relaxed">You can map this WebDAV share directly as a network drive on Windows Explorer or macOS Finder to effortlessly drop in new media files.</p>
+</div>
+</div>
+<script>
+    function copyDavUrl() {
+      const urlText = document.getElementById('dav-url').innerText;
+      navigator.clipboard.writeText(urlText).then(() => {
+        // Show brief delightful toast feedback
+        const btn = event.currentTarget;
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+        btn.classList.add('bg-[#30D158]', 'text-white');
+        btn.classList.remove('bg-[#0A84FF]');
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('bg-[#30D158]');
+          btn.classList.add('bg-[#0A84FF]');
+        }, 2000);
+      });
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#000000]/80 backdrop-blur-xl border-t border-[#242428]"><div class="flex justify-around items-center h-16 px-gutter"><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="text-[10px] font-medium">Dashboard</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 transition-all text-[#0A84FF]" data-path="storage" href="#"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">hard_drive</span><span class="text-[10px] font-semibold">Storage</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="terminal" href="#"><span class="material-symbols-outlined text-[22px]">terminal</span><span class="text-[10px] font-medium">Terminal</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">settings</span><span class="text-[10px] font-medium">Settings</span></a></div></nav></body></html>

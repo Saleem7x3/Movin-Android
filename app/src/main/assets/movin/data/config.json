@@ -1,0 +1,11 @@
+{
+  "root_path": "/sdcard/moving/media",
+  "http_port": 8080,
+  "jellyfin_port": 8096,
+  "copyparty_port": 3923,
+  "ssh_port": 8022,
+  "webdav_username": "movin_admin",
+  "webdav_password": "",
+  "api_token": "",
+  "mdns_hostname": "movin.local"
+}

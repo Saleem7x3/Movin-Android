@@ -1,0 +1,6 @@
+{
+  "name": "Movin Server",
+  "description": "Portable Home-Server Suite UI for managing Jellyfin, Copyparty, OpenSSH, WebDAV, and Linux shell controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

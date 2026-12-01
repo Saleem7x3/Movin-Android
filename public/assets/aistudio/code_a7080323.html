@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      body { overscroll-behavior: none; background-color: #F2F2F7; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main>:first-child { margin-top: 0 !important; }
+      main>:last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "ios-bg": "#F2F2F7",
+            "ios-card": "#FFFFFF",
+            "ios-border": "#E5E5EA",
+            "ios-blue": "#007AFF",
+            "ios-gray": "#8E8E93",
+            "ios-gray-light": "#F2F2F7",
+            "ios-gray-dark": "#1C1C1E",
+            "ios-green": "#34C759",
+            "ios-red": "#FF3B30",
+            "surface": "#F2F2F7",
+            "on-surface": "#000000",
+            "on-surface-variant": "#3C3C4399",
+            "primary": "#007AFF",
+            "on-primary": "#FFFFFF",
+            "surface-container": "#FFFFFF",
+            "surface-container-low": "#F8F8FA",
+            "surface-container-high": "#E5E5EA",
+            "outline": "#C6C6C8"
+          },
+          borderRadius: {
+            DEFAULT: "10px",
+            lg: "14px",
+            xl: "20px",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-lg": "20px",
+            "space-xl": "24px",
+            "gutter": "16px",
+            "margin": "16px"
+          },
+          fontSize: {
+            "headline-xl": ["34px", {"lineHeight": "41px", "letterSpacing": "0.37px", "fontWeight": "700"}],
+            "headline-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0.35px", "fontWeight": "600"}],
+            "headline-md": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.43px", "fontWeight": "600"}],
+            "body-lg": ["17px", {"lineHeight": "22px", "letterSpacing": "-0.43px", "fontWeight": "400"}],
+            "body-md": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.24px", "fontWeight": "400"}],
+            "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.08px", "fontWeight": "400"}],
+            "label-sm": ["11px", {"lineHeight": "13px", "letterSpacing": "0.06px", "fontWeight": "500"}]
+          }
+        }
+      }
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+<body class="bg-ios-bg text-on-surface flex flex-col min-h-screen">
+<!-- Top Large Title Navigation Header (iOS Style) -->
+<header class="fixed top-0 inset-x-0 z-50 bg-[#F2F2F7]/80 backdrop-blur-xl pt-safe border-b border-ios-border/40">
+<div class="px-gutter pt-3 pb-2 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">dns</span>
+</div>
+<span class="text-body-sm font-semibold text-ios-gray tracking-wide uppercase">Movin Server</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-ios-border/40 text-on-surface hover:bg-ios-border transition-colors">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[16px]">person</span>
+</div>
+</div>
+</div>
+<div class="px-gutter pb-3 flex items-baseline justify-between">
+<h1 class="font-headline-xl text-[34px] tracking-tight text-on-surface">Dashboard</h1>
+<span class="text-body-sm text-ios-gray font-medium">v2.4.1</span>
+</div>
+</header>
+<main class="flex flex-col relative w-full px-gutter pt-32 pb-28 bg-ios-bg flex-grow">
+<div class="flex flex-col w-full gap-space-lg">
+<!-- Top Status Card (iOS Grouped Section) -->
+<div class="flex flex-col bg-ios-card rounded-xl border border-ios-border p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs bg-emerald-50 px-3 py-1 rounded-full border border-emerald-500/20">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-body-sm font-medium text-emerald-700">Server Online</span>
+</div>
+<div class="flex items-center gap-space-xs bg-primary/10 text-primary px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-body-sm font-medium">Wake-Lock</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-ios-gray-light p-space-md rounded-xl border border-ios-border/60">
+<div class="flex flex-col">
+<span class="text-body-sm text-ios-gray">LAN Address</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-headline-md text-on-surface font-mono tracking-tight">192.168.1.42</span>
+<button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-ios-border/50 transition-colors text-primary" onclick="copyIp()" title="Copy IP">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary rounded-xl shadow-sm hover:opacity-90 transition-opacity" onclick="openQrModal()">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</button>
+</div>
+</div>
+<!-- Compact 3-Column Telemetry Strip -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- CPU Card -->
+<div class="flex flex-col bg-ios-card rounded-xl border border-ios-border p-space-md items-center text-center shadow-sm">
+<div class="relative w-12 h-12 flex items-center justify-center mb-space-xs">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-ios-border" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="14, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-md text-body-sm text-on-surface font-semibold">14%</span>
+</div>
+<span class="text-label-sm text-ios-gray uppercase font-semibold">CPU Load</span>
+</div>
+<!-- RAM Card -->
+<div class="flex flex-col bg-ios-card rounded-xl border border-ios-border p-space-md items-center text-center shadow-sm">
+<div class="relative w-12 h-12 flex items-center justify-center mb-space-xs">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-ios-border" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-ios-blue" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="30, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-md text-body-sm text-on-surface font-semibold">30%</span>
+</div>
+<span class="text-label-sm text-ios-gray uppercase font-semibold">1.8 / 6 GB</span>
+</div>
+<!-- Storage Card -->
+<div class="flex flex-col bg-ios-card rounded-xl border border-ios-border p-space-md items-center text-center shadow-sm">
+<div class="relative w-12 h-12 flex items-center justify-center mb-space-xs">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-ios-border" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-amber-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-md text-body-sm text-on-surface font-semibold">112G</span>
+</div>
+<span class="text-label-sm text-ios-gray uppercase font-semibold truncate w-full" title="/sdcard/movin">Free Space</span>
+</div>
+</div>
+<!-- Services Header -->
+<div class="flex items-center justify-between pt-space-xs px-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Active Services</h2>
+<span class="text-body-md text-ios-gray">3 running</span>
+</div>
+<!-- Services Stack -->
+<div class="flex flex-col gap-space-md">
+<!-- Service 1: Jellyfin -->
+<div class="bg-ios-card rounded-xl border border-ios-border p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">movie</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface">Jellyfin Media Server</h3>
+<span class="text-body-sm text-ios-gray font-mono">Port 8096</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-label-sm font-medium">Running</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-ios-border/60">
+<div class="flex items-center gap-space-xs">
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="toggleService('jellyfin', 'start')" title="Start">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-ios-red hover:text-white transition-colors" onclick="toggleService('jellyfin', 'stop')" title="Stop">
+<span class="material-symbols-outlined text-[16px]">stop</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="toggleService('jellyfin', 'restart')" title="Restart">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+</div>
+<a class="flex items-center gap-space-xs bg-primary text-on-primary px-space-md py-2 rounded-lg text-body-sm font-medium shadow-sm hover:opacity-90 transition-opacity" href="#">
+<span>Open Web UI</span>
+<span class="material-symbols-outlined text-[15px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Service 2: Copyparty File Hub -->
+<div class="bg-ios-card rounded-xl border border-ios-border p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">folder_shared</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface">Copyparty File Hub</h3>
+<span class="text-body-sm text-ios-gray font-mono">Port 3923</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-label-sm font-medium">Running</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-ios-border/60">
+<div class="flex items-center gap-space-xs">
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="toggleService('copyparty', 'start')" title="Start">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-ios-red hover:text-white transition-colors" onclick="toggleService('copyparty', 'stop')" title="Stop">
+<span class="material-symbols-outlined text-[16px]">stop</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-ios-gray-light flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="toggleService('copyparty', 'restart')" title="Restart">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+</div>
+<a class="flex items-center gap-space-xs bg-primary text-on-primary px-space-md py-2 rounded-lg text-body-sm font-medium shadow-sm hover:opacity-90 transition-opacity" href="#">
+<span>Open Files</span>
+<span class="material-symbols-outlined text-[15px]">folder_open</span>
+</a>
+</div>
+</div>
+<!-- Service 3: OpenSSH Server -->
+<div class="bg-ios-card rounded-xl border border-ios-border p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface">OpenSSH Server</h3>
+<span class="text-body-sm text-ios-gray font-mono">Port 8022</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-label-sm font-medium">Running</span>
+</div>
+</div>
+<!-- SSH Command Chip -->
+<div class="flex items-center justify-between bg-ios-gray-light p-space-md rounded-xl border border-ios-border/60">
+<div class="flex items-center gap-space-sm overflow-hidden mr-space-sm">
+<span class="material-symbols-outlined text-ios-gray text-[18px] flex-shrink-0">code</span>
+<span class="font-mono text-body-sm text-on-surface truncate select-all">ssh u0_a123@192.168.1.42 -p 8022</span>
+</div>
+<button class="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg bg-ios-card border border-ios-border hover:bg-primary hover:text-on-primary hover:border-transparent transition-colors text-primary shadow-sm" onclick="copySsh()" title="Copy SSH Command">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-ios-gray-dark text-white px-space-lg py-2.5 rounded-full text-body-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-space-sm border border-white/10" id="toast">
+<span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
+<span id="toast-message">Copied to clipboard</span>
+</div>
+<!-- QR Modal -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-space-lg" id="qr-modal">
+<div class="bg-ios-card rounded-2xl border border-ios-border p-space-xl flex flex-col items-center max-w-xs w-full shadow-2xl transform scale-95 transition-transform duration-300" id="qr-content">
+<div class="flex items-center justify-between w-full mb-space-md">
+<span class="font-headline-md text-on-surface">Server QR</span>
+<button class="w-7 h-7 rounded-full bg-ios-gray-light flex items-center justify-center text-ios-gray hover:text-on-surface" onclick="closeQrModal()">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="w-48 h-48 bg-ios-gray-light p-space-md rounded-xl border border-ios-border flex items-center justify-center mb-space-md">
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm12-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-8-4h2v2h-2v-2zm0 4h2v2h-2v-2z"></path>
+</svg>
+</div>
+<span class="text-body-sm text-ios-gray text-center">Scan to connect directly to Movin Server at 192.168.1.42</span>
+</div>
+</div>
+<script>
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').innerText = message;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2000);
+      }
+
+      function copyIp() {
+        navigator.clipboard?.writeText('192.168.1.42');
+        showToast('IP Address copied');
+      }
+
+      function copySsh() {
+        navigator.clipboard?.writeText('ssh u0_a123@192.168.1.42 -p 8022');
+        showToast('SSH command copied');
+      }
+
+      function openQrModal() {
+        const modal = document.getElementById('qr-modal');
+        const content = document.getElementById('qr-content');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }
+
+      function closeQrModal() {
+        const modal = document.getElementById('qr-modal');
+        const content = document.getElementById('qr-content');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+      }
+
+      function toggleService(serviceName, action) {
+        showToast(`${serviceName}: ${action} signal sent`);
+      }
+
+      document.getElementById('qr-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'qr-modal') {
+          closeQrModal();
+        }
+      });
+    </script>
+</main>
+<!-- Bottom Tab Bar (iOS Translucent Style) -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#F2F2F7]/80 backdrop-blur-xl border-t border-ios-border/40" data-active-classes="text-primary">
+<div class="flex justify-around items-center h-16 px-gutter">
+<a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 w-16 h-full transition-all text-primary" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-sm font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-full text-ios-gray hover:text-on-surface transition-all" data-path="storage" href="#">
+<span class="material-symbols-outlined text-[24px]">hard_drive</span>
+<span class="text-label-sm font-medium">Storage</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-full text-ios-gray hover:text-on-surface transition-all" data-path="terminal" href="#">
+<span class="material-symbols-outlined text-[24px]">terminal</span>
+<span class="text-label-sm font-medium">Terminal</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-full text-ios-gray hover:text-on-surface transition-all" data-path="settings" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-label-sm font-medium">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

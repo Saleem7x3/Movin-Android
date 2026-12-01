@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"on-error-container": "#ffdad6", "primary-fixed": "#d6e3ff", "secondary-fixed-dim": "#e9b3ff", "surface-container": "#1e1f23", "outline": "#8b91a0", "on-tertiary": "#003910", "background": "#000000", "on-surface": "#e3e2e7", "primary": "#0A84FF", "secondary": "#e9b3ff", "on-surface-variant": "#8E8E93", "on-primary-fixed": "#001b3e", "surface-bright": "#38393d", "outline-variant": "#242428", "tertiary": "#30D158", "surface-dim": "#121317", "on-primary": "#ffffff", "on-primary-fixed-variant": "#00468d", "secondary-fixed": "#f6d9ff", "secondary-container": "#7d01b1", "surface-container-high": "#292a2e", "tertiary-container": "#00a73e", "on-tertiary-fixed-variant": "#00531a", "on-tertiary-fixed": "#002106", "surface-container-highest": "#343539", "tertiary-fixed-dim": "#47e266", "inverse-primary": "#005db8", "on-primary-container": "#002957", "primary-fixed-dim": "#aac7ff", "on-background": "#e3e2e7", "on-secondary-fixed-variant": "#7200a3", "on-secondary": "#510074", "on-secondary-container": "#e5a9ff", "on-error": "#690005", "surface-container-low": "#1a1b1f", "surface-tint": "#aac7ff", "primary-container": "#3e90ff", "on-secondary-fixed": "#310048", "on-tertiary-container": "#00320d", "surface-variant": "#343539", "inverse-on-surface": "#2f3034", "surface-container-lowest": "#0d0e12", "surface": "#000000", "tertiary-fixed": "#6cff82", "error-container": "#93000a", "error": "#FF453A", "inverse-surface": "#e3e2e7"}, "borderRadius": {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"}, "spacing": {"space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "1.75rem", "margin": "1rem", "space-lg": "1.25rem", "gutter": "1rem", "space-md": "1rem"}, "fontFamily": {"body-sm": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro", "Helvetica Neue", "sans-serif"], "headline-xl": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro", "Helvetica Neue", "sans-serif"], "body-md": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro", "Helvetica Neue", "sans-serif"], "headline-lg": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro", "Helvetica Neue", "sans-serif"], "body-lg": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro", "Helvetica Neue", "sans-serif"], "label-md": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro", "Helvetica Neue", "sans-serif"], "headline-md": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro", "Helvetica Neue", "sans-serif"], "label-sm": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro", "Helvetica Neue", "sans-serif"]}}}};</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #000000;
+    }
+  </style>
+</head><body class="bg-[#000000] font-body-md text-[#E5E5EA] flex flex-col min-h-screen">
+<header class="fixed top-0 inset-x-0 z-50 bg-[#000000]/80 backdrop-blur-xl pt-safe border-b border-[#242428]/60">
+<div class="h-14 px-gutter flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<img alt="Movin Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbnEKPJggEN4eYdlBWhaHXCcub8Lvge_XXjAoa330IPEU3TrPiyArax0n3kNLleHr394joCcVEShxT38nltkXgxUpUirinLdyBnnqYJWy0U9j-JFT-fLtRjIaBEhyGE2a6F0zcGFpP5BVvGYQ_kTrafKsYliSx3zAaf4Yjykk4Ue_nDpS8PTGWFiddMF6gYLFI-vdrvqv6yrSnIXOT8i8yYhohgRrw60jEz6Mm3ns"/>
+<span class="font-headline-lg text-[22px] font-bold tracking-tight text-white">Terminal</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 flex items-center justify-center rounded-full bg-[#1C1C1E] text-white active:scale-95 transition-transform border border-[#242428]">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-[#0A84FF] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col relative w-full px-gutter pt-20 pb-28 flex-grow">
+<div class="flex flex-col w-full gap-space-md">
+<!-- Segmented Control (OLED Dark Style) -->
+<div class="flex p-[3px] bg-[#1C1C1E] rounded-xl border border-[#242428]/80">
+<button class="flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] bg-[#2C2C2E] text-white transition-all shadow-sm" id="tab-logs" onclick="switchView('logs')">Service Logs</button>
+<button class="flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] text-[#8E8E93] hover:text-[#E5E5EA] transition-all" id="tab-shell" onclick="switchView('shell')">Linux Shell</button>
+</div>
+<div class="flex flex-col gap-space-md" id="view-logs">
+<!-- Horizontal Chips -->
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="chip-btn px-3.5 py-1.5 rounded-full bg-[#0A84FF] text-white text-xs font-medium whitespace-nowrap transition-all shadow-sm" onclick="filterLogs(this, 'all')">All</button>
+<button class="chip-btn px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-[#242428] text-[#8E8E93] hover:text-[#E5E5EA] text-xs font-medium whitespace-nowrap transition-all" onclick="filterLogs(this, 'jellyfin')">Jellyfin</button>
+<button class="chip-btn px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-[#242428] text-[#8E8E93] hover:text-[#E5E5EA] text-xs font-medium whitespace-nowrap transition-all" onclick="filterLogs(this, 'copyparty')">Copyparty</button>
+<button class="chip-btn px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-[#242428] text-[#8E8E93] hover:text-[#E5E5EA] text-xs font-medium whitespace-nowrap transition-all" onclick="filterLogs(this, 'ssh')">SSH</button>
+<button class="chip-btn px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-[#242428] text-[#8E8E93] hover:text-[#E5E5EA] text-xs font-medium whitespace-nowrap transition-all" onclick="filterLogs(this, 'dashboard')">Dashboard</button>
+</div>
+<!-- Status Card (OLED Style) -->
+<div class="flex items-center justify-between bg-[#121214] border border-[#242428] p-3.5 rounded-2xl shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#30D158] shadow-[0_0_8px_#30D158] animate-pulse"></span>
+<span class="text-xs font-medium text-white">Live streaming logs</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-semibold text-[#0A84FF] flex items-center gap-1 transition-all" id="auto-scroll-btn" onclick="toggleAutoScroll()">
+<span class="material-symbols-outlined text-[14px]">vertical_align_bottom</span> Auto
+      </button>
+<button class="p-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-[#8E8E93] hover:text-[#0A84FF] transition-all" onclick="copyLogs()" title="Copy Logs">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Terminal Output Card -->
+<div class="bg-[#0A0A0C] text-[#E5E5EA] p-4 rounded-2xl font-mono text-[11px] h-80 overflow-y-auto flex flex-col gap-2.5 shadow-2xl border border-[#242428]" id="log-output">
+<div class="flex gap-2 log-row" data-service="jellyfin"><span class="text-[#636366] shrink-0">14:02:11</span><span class="font-bold text-[#0A84FF] shrink-0">[INFO]</span><span class="text-[#E5E5EA]">[Jellyfin] Media scanner initialized successfully.</span></div>
+<div class="flex gap-2 log-row" data-service="copyparty"><span class="text-[#636366] shrink-0">14:02:15</span><span class="text-[#30D158] font-bold shrink-0">[OK]</span><span class="text-[#E5E5EA]">[Copyparty] Daemon listening on port 3923.</span></div>
+<div class="flex gap-2 log-row" data-service="ssh"><span class="text-[#636366] shrink-0">14:02:18</span><span class="text-[#FF9F0A] font-bold shrink-0">[WARN]</span><span class="text-[#E5E5EA]">[SSH] Login attempt from 192.168.1.105 (failed password).</span></div>
+<div class="flex gap-2 log-row" data-service="dashboard"><span class="text-[#636366] shrink-0">14:02:22</span><span class="font-bold text-[#0A84FF] shrink-0">[INFO]</span><span class="text-[#E5E5EA]">[Dashboard] Telemetry payload dispatched (24ms).</span></div>
+<div class="flex gap-2 log-row" data-service="dashboard"><span class="text-[#636366] shrink-0">14:02:30</span><span class="text-[#FF453A] font-bold shrink-0">[ERR]</span><span class="text-[#E5E5EA]">[Dashboard] Storage pool /mnt/storage2 high temperature warning (58C).</span></div>
+<div class="flex gap-2 log-row" data-service="jellyfin"><span class="text-[#636366] shrink-0">14:02:45</span><span class="font-bold text-[#0A84FF] shrink-0">[INFO]</span><span class="text-[#E5E5EA]">[Jellyfin] Transcoding stream #4 started for client AppleTV.</span></div>
+</div>
+</div>
+<div class="hidden flex flex-col gap-space-md" id="view-shell">
+<div class="bg-[#0A0A0C] text-[#E5E5EA] p-4 rounded-2xl font-mono text-[11px] h-80 overflow-y-auto flex flex-col gap-2.5 shadow-2xl border border-[#242428]" id="shell-output" onclick="document.getElementById('shell-input').focus()">
+<div class="text-[#8E8E93]">MovinOS v2.4.1-lts (armv7l)</div>
+<div class="text-[#0A84FF]">Type 'help' to see available server maintenance commands or 'clear' to reset screen.</div>
+<div class="flex flex-col gap-1 mt-1">
+<div class="flex gap-2"><span class="text-[#30D158]">u0_a123@movin:~$</span> <span>uptime</span></div>
+<div class="text-[#8E8E93]"> 14:05:22 up 14 days, 3:12, 2 users, load average: 0.12, 0.22, 0.18</div>
+</div>
+<div id="shell-history"></div>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-[#30D158] shrink-0">u0_a123@movin:~$</span>
+<input autofocus="" class="bg-transparent outline-none text-[#E5E5EA] font-mono text-[11px] w-full caret-[#0A84FF]" id="shell-input" onkeydown="handleShellKey(event)" placeholder="" type="text"/>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-auto py-1.5 px-2 bg-[#121214] border border-[#242428] rounded-xl shadow-sm">
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('ESC')">ESC</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('TAB')">TAB</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('CTRL')">CTRL</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('/')">/</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('-')">-</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('↑')">↑</button>
+<button class="px-3 py-1.5 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-medium text-white shadow-xs active:scale-95 transition-all" onclick="insertKey('↓')">↓</button>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#000000]/85 backdrop-blur-xl border-t border-[#242428]/60">
+<div class="flex justify-around items-center h-16 px-gutter">
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="storage" href="#">
+<span class="material-symbols-outlined text-[22px]">hard_drive</span>
+<span class="text-[10px] font-medium">Storage</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#0A84FF] transition-all" data-path="terminal" href="#">
+<span class="material-symbols-outlined text-[22px] font-semibold">terminal</span>
+<span class="text-[10px] font-semibold">Terminal</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-[#8E8E93] hover:text-white transition-all" data-path="settings" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</div>
+</nav>
+<script>
+  function switchView(view) {
+    const logsTab = document.getElementById('tab-logs');
+    const shellTab = document.getElementById('tab-shell');
+    const logsView = document.getElementById('view-logs');
+    const shellView = document.getElementById('view-shell');
+
+    if (view === 'logs') {
+      logsTab.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] bg-[#2C2C2E] text-white transition-all shadow-sm";
+      shellTab.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] text-[#8E8E93] hover:text-[#E5E5EA] transition-all";
+      logsView.classList.remove('hidden');
+      shellView.classList.add('hidden');
+    } else {
+      shellTab.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] bg-[#2C2C2E] text-white transition-all shadow-sm";
+      logsTab.className = "flex-1 py-1.5 text-center text-xs font-semibold rounded-[9px] text-[#8E8E93] hover:text-[#E5E5EA] transition-all";
+      shellView.classList.remove('hidden');
+      logsView.classList.add('hidden');
+      document.getElementById('shell-input').focus();
+    }
+  }
+
+  function filterLogs(el, service) {
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.className = "chip-btn px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-[#242428] text-[#8E8E93] hover:text-[#E5E5EA] text-xs font-medium whitespace-nowrap transition-all";
+    });
+    el.className = "chip-btn px-3.5 py-1.5 rounded-full bg-[#0A84FF] text-white text-xs font-medium whitespace-nowrap transition-all shadow-sm";
+
+    const rows = document.querySelectorAll('.log-row');
+    rows.forEach(row => {
+      if (service === 'all' || row.dataset.service === service) {
+        row.style.display = 'flex';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  let autoScrollActive = true;
+  function toggleAutoScroll() {
+    autoScrollActive = !autoScrollActive;
+    const btn = document.getElementById('auto-scroll-btn');
+    if (autoScrollActive) {
+      btn.className = "px-3 py-1 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-semibold text-[#0A84FF] flex items-center gap-1 transition-all";
+    } else {
+      btn.className = "px-3 py-1 bg-[#1C1C1E] border border-[#242428] rounded-lg text-xs font-semibold text-[#8E8E93] flex items-center gap-1 transition-all";
+    }
+  }
+
+  function copyLogs() {
+    const output = document.getElementById('log-output').innerText;
+    navigator.clipboard.writeText(output).then(() => {
+      const btn = event.currentTarget;
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-[#30D158]">done</span>';
+      setTimeout(() => btn.innerHTML = originalHTML, 1500);
+    });
+  }
+
+  function handleShellKey(e) {
+    if (e.key === 'Enter') {
+      const input = e.target;
+      const val = input.value.trim();
+      const history = document.getElementById('shell-history');
+      
+      const cmdRow = document.createElement('div');
+      cmdRow.className = "flex flex-col gap-1 mt-1";
+      cmdRow.innerHTML = `<div class="flex gap-2"><span class="text-[#30D158]">u0_a123@movin:~$</span> <span class="text-[#E5E5EA]">${val}</span></div>`;
+      
+      if (val === 'clear') {
+        history.innerHTML = '';
+      } else if (val === 'help') {
+        cmdRow.innerHTML += `<div class="text-[#0A84FF]">Available commands: uptime, docker ps, df -h, clear, reboot</div>`;
+        history.appendChild(cmdRow);
+      } else if (val === 'docker ps') {
+        cmdRow.innerHTML += `<div class="text-[#8E8E93]">CONTAINER ID   IMAGE         STATUS</div>
+<div class="text-[#8E8E93]">a1b2c3d4e5f6   jellyfin      Up 4 days</div>
+<div class="text-[#8E8E93]">f6e5d4c3b2a1   copyparty     Up 12 days</div>`;
+        history.appendChild(cmdRow);
+      } else if (val === 'df -h') {
+        cmdRow.innerHTML += `<div class="text-[#8E8E93]">Filesystem      Size  Used Avail Use% Mounted on</div>
+<div class="text-[#8E8E93]">/dev/sda1       916G  420G  450G  49% /mnt/storage1</div>`;
+        history.appendChild(cmdRow);
+      } else if (val !== '') {
+        cmdRow.innerHTML += `<div class="text-[#FF453A]">bash: ${val}: command not found</div>`;
+        history.appendChild(cmdRow);
+      }
+
+      input.value = '';
+      const outputBox = document.getElementById('shell-output');
+      outputBox.scrollTop = outputBox.scrollHeight;
+    }
+  }
+
+  function insertKey(key) {
+    const input = document.getElementById('shell-input');
+    if (key === 'TAB') input.value += '    ';
+    else if (key === '/') input.value += '/';
+    else if (key === '-') input.value += '-';
+    input.focus();
+  }
+</script></body></html>

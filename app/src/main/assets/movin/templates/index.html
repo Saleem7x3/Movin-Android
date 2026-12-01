@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movin Server</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <h1>Movin Server</h1>
+      <p class="subtitle">Local Control Plane • {{ lan_ip }}</p>
+    </header>
+    <section class="grid">
+      <a class="card link" href="http://{{ lan_ip }}:{{ config.jellyfin_port }}">
+        <h2>Jellyfin Media Server</h2>
+        <span>Port {{ config.jellyfin_port }}</span>
+      </a>
+      <a class="card link" href="http://{{ lan_ip }}:{{ config.copyparty_port }}">
+        <h2>Copyparty File Hub</h2>
+        <span>Port {{ config.copyparty_port }}</span>
+      </a>
+      <div class="card">
+        <h2>OpenSSH Server</h2>
+        <span>Port {{ config.ssh_port }}</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+:root {
+  --bg: #000000;
+  --card: #121214;
+  --border: #26262a;
+  --text: #ffffff;
+  --muted: #8e8e93;
+  --primary: #0a84ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 14px;
+}
+
+.card.link:hover {
+  border-color: var(--primary);
+}
+
+h1, h2 {
+  margin: 0 0 6px 0;
+}
+
+.subtitle, span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}

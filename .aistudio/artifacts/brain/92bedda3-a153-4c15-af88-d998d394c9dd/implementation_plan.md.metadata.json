@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for wiring full real Android backend functionality into Movin Server—including ForegroundService daemon, native Kotlin localhost control plane & WebDAV/Media HTTP servers, exportable movin_bridge.py, real ZXing QR codes, DataStore persistence, NsdManager mDNS, All Files Access + SAF folder picker, real telemetry, and ProcessBuilder shell—without altering the existing Compose UI layout.",
+  "updatedAt": "2026-11-30T17:43:24.322436448Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

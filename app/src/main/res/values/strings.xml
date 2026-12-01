@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Movin Server</string>
+    <string name="app_subtitle">Portable Home-Server Suite</string>
+    <string name="app_version">v2.4.1</string>
+    <string name="runtime_version">Movin runtime v2.4.0-stable</string>
+
+    <!-- Tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_storage">Storage</string>
+    <string name="tab_terminal">Terminal</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_movin_logo">Movin Server logo</string>
+    <string name="cd_open_qr">Show server QR code</string>
+    <string name="cd_server_profile">Server profile and status</string>
+    <string name="cd_copy_ip">Copy LAN IP address</string>
+    <string name="cd_copy_ssh">Copy SSH command</string>
+    <string name="cd_copy_webdav">Copy WebDAV URL</string>
+    <string name="cd_copy_logs">Copy service logs</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+    <string name="cd_close_modal">Close dialog</string>
+    <string name="cd_light_mode">Switch to Apple Light mode</string>
+    <string name="cd_dark_mode">Switch to OLED Dark mode</string>
+    <string name="cd_service_start">Start service</string>
+    <string name="cd_service_stop">Stop service</string>
+    <string name="cd_service_restart">Restart service</string>
+    <string name="cd_edit_ports">Edit custom ports</string>
+    <string name="cd_library_options">Library options</string>
+
+    <!-- Bootstrap Setup -->
+    <string name="bootstrap_progress_label">BOOTSTRAP PROGRESS</string>
+    <string name="bootstrap_almost_ready">Almost ready</string>
+    <string name="bootstrap_ready">Ready to launch</string>
+    <string name="bootstrap_grant">Grant</string>
+    <string name="bootstrap_initialize_cta">Initialize Server</string>
+    <string name="bootstrap_initializing">Initializing…</string>
+    <string name="bootstrap_status_done">DONE</string>
+    <string name="bootstrap_status_queued">QUEUED</string>
+
+    <!-- Active Dashboard -->
+    <string name="dashboard_server_online">Server Online</string>
+    <string name="dashboard_server_offline">Server Offline</string>
+    <string name="dashboard_wake_lock">Wake-Lock</string>
+    <string name="dashboard_lan_address">LAN Address</string>
+    <string name="dashboard_cpu_load">CPU LOAD</string>
+    <string name="dashboard_free_space">FREE SPACE</string>
+    <string name="dashboard_active_services">Active Services</string>
+    <string name="dashboard_open_web_ui">Open Web UI</string>
+    <string name="dashboard_open_files">Open Files</string>
+    <string name="dashboard_status_running">Running</string>
+    <string name="dashboard_status_initializing">Initializing…</string>
+    <string name="dashboard_status_stopped">Stopped</string>
+    <string name="dashboard_status_restarting">Restarting</string>
+    <string name="action_open_admin_dashboard">Admin :%1$d</string>
+    <string name="cd_open_admin_dashboard">Open Movin Admin Dashboard in browser</string>
+
+    <!-- QR Modal & Profile Sheet -->
+    <string name="qr_modal_title">Server QR</string>
+    <string name="qr_modal_subtitle">Scan to connect directly to Movin Server at %1$s</string>
+    <string name="profile_sheet_title">Movin Node Profile</string>
+
+    <!-- Storage -->
+    <string name="storage_active_root">ACTIVE ROOT STORAGE</string>
+    <string name="storage_change">Change</string>
+    <string name="storage_webdav_title">WebDAV Server</string>
+    <string name="storage_webdav_subtitle">Mount instantly on PC, Mac, or TV</string>
+    <string name="storage_webdav_active">Active</string>
+    <string name="storage_server_url">SERVER URL</string>
+    <string name="storage_username">USERNAME</string>
+    <string name="storage_password">PASSWORD</string>
+    <string name="storage_managed_libraries">Managed Libraries</string>
+    <string name="storage_manage">Manage</string>
+    <string name="storage_tip_title">Pro-tip for seamless streaming</string>
+    <string name="storage_tip_body">You can map this WebDAV share directly as a network drive on Windows Explorer or macOS Finder to effortlessly drop in new media files.</string>
+
+    <!-- Terminal -->
+    <string name="terminal_tab_logs">Service Logs</string>
+    <string name="terminal_tab_shell">Linux Shell</string>
+    <string name="terminal_live_streaming">Live streaming logs</string>
+    <string name="terminal_auto_scroll">Auto</string>
+    <string name="terminal_shell_banner">Movin Linux Shell ($PREFIX/bin/bash)</string>
+    <string name="terminal_shell_hint">Run commands like \'server status\', \'server info\', \'ps aux\', \'df -h\', \'passwd\', or \'clear\'.</string>
+    <string name="terminal_shell_placeholder">Enter command…</string>
+
+    <!-- Settings -->
+    <string name="settings_daemon_control">Daemon Control</string>
+    <string name="settings_active">Active</string>
+    <string name="settings_offline">Offline</string>
+    <string name="settings_section_appearance">APPEARANCE &amp; THEME</string>
+    <string name="settings_theme_engine">Theme Engine</string>
+    <string name="settings_theme_engine_sub">Switch color mode and OLED contrast</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Apple Light</string>
+    <string name="settings_theme_dark">OLED Dark</string>
+    <string name="settings_section_background">BACKGROUND SERVICE</string>
+    <string name="settings_autostart">Auto-start on Boot</string>
+    <string name="settings_autostart_sub">Launch daemon on device startup</string>
+    <string name="settings_wifi_awake">Keep Wi-Fi Awake</string>
+    <string name="settings_wifi_awake_sub">Prevent socket drops during sleep</string>
+    <string name="settings_battery_opt">Battery Optimization</string>
+    <string name="settings_battery_opt_sub">Exempted from aggressive doze</string>
+    <string name="settings_battery_opt_needed">Tap to exempt from aggressive doze</string>
+    <string name="settings_exempted">Exempted</string>
+    <string name="settings_optimize">Exempt</string>
+    <string name="settings_section_network">NETWORK &amp; DISCOVERY</string>
+    <string name="settings_mdns">mDNS Discovery</string>
+    <string name="settings_custom_ports">Custom Ports</string>
+    <string name="settings_section_maintenance">SYSTEM MAINTENANCE</string>
+    <string name="settings_export_config">Export config.json</string>
+    <string name="settings_export_config_sub">Backup current daemon parameters</string>
+    <string name="settings_reinstall_runtime">Reinstall Linux Runtime</string>
+    <string name="settings_reinstall_runtime_sub">Refresh runtime bridge and workspace</string>
+    <string name="settings_factory_reset">Factory Reset</string>
+    <string name="settings_factory_reset_sub">Wipe all states and restart fresh</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_reset">Reset</string>
+</resources>
